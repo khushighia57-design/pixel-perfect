@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Navigator - Find Your Way</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>🗺️ Campus Navigator</h1>
+            </div>
+            <button id="darkModeToggle" class="dark-mode-btn" aria-label="Toggle dark mode">
+                🌙
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Smart Campus Navigator</h2>
+            <p>Find buildings, discover places, and get directions instantly</p>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <label for="startLocation">Current Location</label>
+                    <input 
+                        type="text" 
+                        id="startLocation" 
+                        placeholder="Enter starting point..."
+                        autocomplete="off"
+                    />
+                    <ul id="startSuggestions" class="suggestions-list"></ul>
+                </div>
+
+                <div class="search-box">
+                    <label for="endLocation">Destination</label>
+                    <input 
+                        type="text" 
+                        id="endLocation" 
+                        placeholder="Enter destination..."
+                        autocomplete="off"
+                    />
+                    <ul id="endSuggestions" class="suggestions-list"></ul>
+                </div>
+
+                <button id="findRouteBtn" class="find-route-btn" disabled>
+                    Find Route
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter Section -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <h3>Filter by Category</h3>
+            <div id="categoryFilters" class="category-filters"></div>
+        </div>
+    </section>
+
+    <!-- Main Layout Section -->
+    <main class="main-layout">
+        <!-- Map Container -->
+        <div class="map-wrapper">
+            <div id="mapContainer" class="map-container">
+                <svg id="routePath" class="route-svg" preserveAspectRatio="none"></svg>
+                <div id="animatedDot" class="animated-dot"></div>
+            </div>
+        </div>
+
+        <!-- Location Detail Panel -->
+        <aside id="locationPanel" class="location-panel hidden">
+            <button class="close-btn" id="closePanel">✕</button>
+            <img id="panelImage" src="" alt="Location" class="panel-image" />
+            <div class="panel-content">
+                <h2 id="panelTitle">Select a location</h2>
+                <div id="panelCategory" class="category-badge"></div>
+                <p id="panelDescription">Click on a marker to view details</p>
+                <div class="panel-hours">
+                    <strong>Hours:</strong>
+                    <p id="panelHours">-</p>
+                </div>
+                <div class="nearby-section">
+                    <h4>Nearby Locations</h4>
+                    <div id="nearbyList" class="nearby-list"></div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Most Visited Section -->
+    <section class="most-visited">
+        <div class="section-container">
+            <h2>Most Visited Locations</h2>
+            <div id="mostVisitedGrid" class="most-visited-grid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Smart Campus Navigator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
